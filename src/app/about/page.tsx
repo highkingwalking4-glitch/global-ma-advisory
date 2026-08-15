@@ -91,13 +91,16 @@ export default function AboutPage() {
         <div className="mt-8 rounded-lg border border-border bg-surface p-8">
           <p className="text-base font-bold text-ink">{siteConfig.representativeName}</p>
           <p className="mt-4 text-sm leading-[1.9] text-ink-secondary">
-            ［代表者の経歴を入力］
+            2014年に慶応義塾大学経済学部卒業後、大手空調会社に入社し経営企画業務に従事。
+            2016年からKPMG FASにて、海外M&A業務に従事。
+            2021年からは大手総合コンサルティングファームにてIT・業務改善中心のコンサルティングに従事。
+            2026年からナクシード・コンサルティングを設立
           </p>
           <div className="mt-6">
             <p className="text-xs font-semibold text-ink-muted">実績・保有資格</p>
             <ul className="mt-3 space-y-2 text-sm text-ink-secondary">
-              <li>［実績・経歴を入力］</li>
-              <li>［保有資格を入力］</li>
+              <li>TOEIC 920点</li>
+              <li>グローバル業務対応可能</li>
             </ul>
           </div>
         </div>

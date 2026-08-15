@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install *)",
+      "PowerShell(Rename-Item *)",
+      "PowerShell(npm run *)",
+      "PowerShell(npx --yes playwright install chromium --with-deps 2>&1 | Out-String -Width 220)"
+    ]
+  }
+}

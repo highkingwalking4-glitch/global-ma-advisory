@@ -3,12 +3,12 @@
  * 実名情報が確定したら、このファイルの値を差し替えるだけで全ページに反映される。
  */
 export const siteConfig = {
-  companyName: "［ナクシード・コンサルティング］",
-  companyNameShort: "［ナクシード・コンサルティング］",
+  companyName: "ナクシード・コンサルティング",
+  companyNameShort: "ナクシード・コンサルティング",
   representativeName: "［髙城　翔太］",
-  address: "［東京都大田区東六郷1-27-8］",
-  phone: "［080-1255-6943］",
-  email: "［naxeedcons@gmail.com］",
+  address: "東京都大田区東六郷1-27-8",
+  phone: "080-1255-6943",
+  email: "naxeedcons@gmail.com",
   businessDescription:
     "海外M&A仲介、FA、買収支援、企業価値評価、PMI支援",
   serviceRegions: "東南アジア、南アジア、日本",
