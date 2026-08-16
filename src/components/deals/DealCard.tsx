@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Deal } from "@/data/deals";
 import { Badge } from "@/components/ui/Badge";
@@ -10,7 +11,20 @@ export function DealCard({ deal }: { deal: Deal }) {
     >
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="outline">{deal.code}</Badge>
-        <Badge variant="outline">{deal.country}</Badge>
+        <Badge
+          variant="outline"
+          icon={
+            <Image
+              src={deal.flagImage}
+              alt=""
+              width={16}
+              height={12}
+              className="flag-icon"
+            />
+          }
+        >
+          {deal.country}
+        </Badge>
         <Badge>{deal.status}</Badge>
       </div>
 

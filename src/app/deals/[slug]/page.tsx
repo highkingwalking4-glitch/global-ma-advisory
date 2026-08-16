@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
@@ -23,6 +24,7 @@ export async function generateMetadata(
     title: `${deal.country}｜${deal.title} M&A案件`,
     description: deal.summary,
     path: `/deals/${deal.slug}`,
+    image: { url: deal.heroImage, alt: deal.heroImageAlt },
   });
 }
 
@@ -66,7 +68,20 @@ export default async function DealDetailPage(
         <div className="mx-auto max-w-5xl px-6 py-14 sm:py-20">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline">{deal.code}</Badge>
-            <Badge variant="outline">{deal.country}</Badge>
+            <Badge
+              variant="outline"
+              icon={
+                <Image
+                  src={deal.flagImage}
+                  alt=""
+                  width={16}
+                  height={12}
+                  className="flag-icon"
+                />
+              }
+            >
+              {deal.country}
+            </Badge>
             <Badge>{deal.status}</Badge>
           </div>
           <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-ink-muted">
@@ -81,6 +96,18 @@ export default async function DealDetailPage(
           <p className="mt-6 inline-block rounded-md border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink">
             注目ポイント：{deal.highlightPoint}
           </p>
+
+          <div className="photo-frame relative mt-10 aspect-[21/9] overflow-hidden">
+            <Image
+              src={deal.heroImage}
+              alt={deal.heroImageAlt}
+              fill
+              sizes="(min-width: 1024px) 960px, 100vw"
+              className="photo-tone object-cover"
+              style={{ objectPosition: deal.heroImagePosition ?? "center" }}
+              priority
+            />
+          </div>
         </div>
       </section>
 

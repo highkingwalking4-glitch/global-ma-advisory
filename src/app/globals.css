@@ -70,6 +70,23 @@ body {
   box-shadow: var(--shadow-elevated);
 }
 
+/* 画像トーン統一：出典の異なる写真をブランドトーンに寄せる */
+.photo-frame {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.photo-tone {
+  filter: saturate(0.82) contrast(1.06) brightness(0.94) sepia(0.06)
+    hue-rotate(-6deg);
+}
+
+.flag-icon {
+  border-radius: 2px;
+  filter: saturate(0.65) contrast(0.95);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

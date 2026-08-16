@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
@@ -23,6 +24,9 @@ export async function generateMetadata(
     title: article.title,
     description: article.excerpt,
     path: `/insights/${article.slug}`,
+    image: article.heroImage
+      ? { url: article.heroImage, alt: article.heroImageAlt ?? article.title }
+      : undefined,
   });
 }
 
@@ -45,6 +49,7 @@ export default async function InsightDetailPage(
           publishedAt: article.publishedAt,
           updatedAt: article.updatedAt,
           author: article.author,
+          image: article.heroImage,
         })}
       />
       <JsonLd
@@ -69,6 +74,19 @@ export default async function InsightDetailPage(
           {article.publishedAt}
           {article.author ? `｜${article.author}` : ""}
         </time>
+
+        {article.heroImage ? (
+          <div className="photo-frame relative mt-8 aspect-[3/2] overflow-hidden">
+            <Image
+              src={article.heroImage}
+              alt={article.heroImageAlt ?? article.title}
+              fill
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="photo-tone object-cover"
+              priority
+            />
+          </div>
+        ) : null}
 
         <div className="mt-10">{renderMarkdown(article.body)}</div>
       </article>

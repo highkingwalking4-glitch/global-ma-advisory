@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, organizationJsonLd } from "@/lib/structured-data";
 import { Button } from "@/components/ui/Button";
@@ -102,29 +103,41 @@ export default function TopPage() {
 
       {/* ファーストビュー */}
       <section className="border-b border-border bg-surface-soft">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.15em] text-ink-muted">
-            Overseas M&A Advisory
-          </p>
-          <h1 className="mt-4 max-w-3xl text-[34px] font-bold leading-[1.3] tracking-tight text-ink sm:text-[44px]">
-            世界の成長企業と、日本の企業・投資家をつなぐ。
-          </h1>
-          <div className="mt-6 max-w-2xl space-y-4 text-base leading-[1.9] text-ink-secondary">
-            <p>
-              シンガポール、ベトナム、インドネシア、インド、マレーシア、タイ、フィリピンなど、アジアを中心とした海外M&A案件をご紹介します。
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:py-28 lg:grid-cols-[1.15fr_0.95fr] lg:items-center">
+          <div>
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.15em] text-ink-muted">
+              Overseas M&A Advisory
             </p>
-            <p>
-              海外市場への進出、現地販売網の獲得、製造拠点の確保、新規事業の立ち上げ。海外M&Aは、ゼロから事業を構築するよりも短期間で海外展開を実現できる、有力な成長戦略の一つです。
-            </p>
-            <p>
-              当社は、現地M&Aアドバイザーや企業オーナーとのネットワークを通じて収集した案件を、日本企業・経営者・投資家の皆さまへご紹介しています。案件紹介だけでなく、初期分析、売り手面談、条件交渉、デューデリジェンス、買収後のPMIまで、海外M&Aの実行を一貫して支援します。
-            </p>
+            <h1 className="mt-4 max-w-3xl text-[34px] font-bold leading-[1.3] tracking-tight text-ink sm:text-[44px]">
+              世界の成長企業と、日本の企業・投資家をつなぐ。
+            </h1>
+            <div className="mt-6 max-w-2xl space-y-4 text-base leading-[1.9] text-ink-secondary">
+              <p>
+                シンガポール、ベトナム、インドネシア、インド、マレーシア、タイ、フィリピンなど、アジアを中心とした海外M&A案件をご紹介します。
+              </p>
+              <p>
+                海外市場への進出、現地販売網の獲得、製造拠点の確保、新規事業の立ち上げ。海外M&Aは、ゼロから事業を構築するよりも短期間で海外展開を実現できる、有力な成長戦略の一つです。
+              </p>
+              <p>
+                当社は、現地M&Aアドバイザーや企業オーナーとのネットワークを通じて収集した案件を、日本企業・経営者・投資家の皆さまへご紹介しています。案件紹介だけでなく、初期分析、売り手面談、条件交渉、デューデリジェンス、買収後のPMIまで、海外M&Aの実行を一貫して支援します。
+              </p>
+            </div>
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+              <Button href="/deals">海外M&A案件を見る</Button>
+              <Button href="/contact" variant="secondary">
+                買収について相談する
+              </Button>
+            </div>
           </div>
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-            <Button href="/deals">海外M&A案件を見る</Button>
-            <Button href="/contact" variant="secondary">
-              買収について相談する
-            </Button>
+          <div className="photo-frame relative aspect-[4/3] overflow-hidden">
+            <Image
+              src="/images/hero/home.jpg"
+              alt="夕暮れのアジアの都市に建ち並ぶ金融街のスカイライン"
+              fill
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="photo-tone object-cover"
+              priority
+            />
           </div>
         </div>
       </section>
@@ -178,15 +191,26 @@ export default function TopPage() {
           title="海外M&Aの検討から成約後まで伴走します"
           description="当社のサービス"
         />
-        <div className="mt-10 grid gap-8 sm:grid-cols-2">
-          {SERVICES.map((service) => (
-            <div key={service.title}>
-              <h3 className="text-base font-bold text-ink">{service.title}</h3>
-              <p className="mt-2 text-sm leading-[1.9] text-ink-secondary">
-                {service.description}
-              </p>
-            </div>
-          ))}
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
+          <div className="grid gap-8 sm:grid-cols-2">
+            {SERVICES.map((service) => (
+              <div key={service.title}>
+                <h3 className="text-base font-bold text-ink">{service.title}</h3>
+                <p className="mt-2 text-sm leading-[1.9] text-ink-secondary">
+                  {service.description}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="photo-frame relative aspect-[4/3] overflow-hidden">
+            <Image
+              src="/images/articles/pmi-first-100-days.jpg"
+              alt="デスクの上でノートパソコンとグラフ資料を確認している様子"
+              fill
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="photo-tone object-cover"
+            />
+          </div>
         </div>
         <Button href="/services" variant="secondary" className="mt-10">
           サービスの詳細を見る

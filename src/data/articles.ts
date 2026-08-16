@@ -8,6 +8,9 @@ export type Article = {
   updatedAt?: string;
   author?: string;
   thumbnail?: string;
+  thumbnailAlt?: string;
+  heroImage?: string;
+  heroImageAlt?: string;
   body: string; // Markdown
 };
 
@@ -32,6 +35,10 @@ export const articles: Article[] = [
     category: "海外M&A入門",
     publishedAt: "2026-06-15",
     author: "編集部",
+    thumbnail: "/images/articles/overseas-ma-basics.jpg",
+    thumbnailAlt: "アジアの都市に建ち並ぶオフィスビル群",
+    heroImage: "/images/articles/overseas-ma-basics.jpg",
+    heroImageAlt: "アジアの都市に建ち並ぶオフィスビル群",
     body: `
 海外M&A（クロスボーダーM&A）とは、日本企業や投資家が海外企業の株式・事業を取得し、買収や資本提携を行うことを指します。海外市場への進出、現地販売網の獲得、製造拠点の確保、新規事業の立ち上げなど、ゼロから事業を構築するよりも短期間で海外展開を実現できる手段として活用されています。
 
@@ -78,7 +85,13 @@ export const articles: Article[] = [
     category: "国別M&A情報",
     publishedAt: "2026-06-05",
     author: "編集部",
+    thumbnail: "/images/deals/energy-services-indonesia.jpg",
+    thumbnailAlt: "インドネシアでの事業活動の様子（イメージ）",
+    heroImage: "/images/deals/energy-services-indonesia.jpg",
+    heroImageAlt: "インドネシアでの事業活動の様子（イメージ）",
     body: `
+※記事内の画像はイメージであり、特定の案件を示すものではありません。
+
 インドネシアはASEAN最大の人口を抱え、資源・エネルギー、消費財、製造業など幅広い分野で成長企業が存在する市場です。一方で、外資規制や許認可制度が業種ごとに細かく定められており、買収を検討する際には以下のような論点を早い段階で確認しておく必要があります。
 
 ## 外資規制（ポジティブリスト／ネガティブリスト）
@@ -115,6 +128,10 @@ export const articles: Article[] = [
     category: "PMI",
     publishedAt: "2026-05-25",
     author: "編集部",
+    thumbnail: "/images/articles/pmi-first-100-days.jpg",
+    thumbnailAlt: "デスクの上でノートパソコンとグラフ資料を確認している様子",
+    heroImage: "/images/articles/pmi-first-100-days.jpg",
+    heroImageAlt: "デスクの上でノートパソコンとグラフ資料を確認している様子",
     body: `
 海外M&Aは、クロージングをもって終わりではありません。買収後のPMI（Post Merger Integration）をどう進めるかが、投資回収と事業成長を左右します。特に買収直後の100日間は、現地組織との関係構築と経営管理体制の土台づくりにおいて重要な期間です。
 

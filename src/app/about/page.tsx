@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd, organizationJsonLd } from "@/lib/structured-data";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
@@ -42,6 +43,10 @@ export default function AboutPage() {
         eyebrow="About Us"
         title="海外M&Aを、実行可能な成長戦略へ。"
         description="海外企業の買収には、言語、法制度、商習慣、会計、税務、経営管理など、国内M&Aとは異なる難しさがあります。当社は、現地パートナーと日本の買い手の間に立ち、情報の整理、リスク分析、条件交渉、実行支援を行います。案件を紹介して終わるのではなく、買収後にどのように事業を成長させるかまで踏み込んで支援することを重視しています。"
+        image={{
+          src: "/images/hero/about.jpg",
+          alt: "成長を続けるアジアの都市のオフィス街",
+        }}
       />
 
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
@@ -88,20 +93,31 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
         <SectionHeading eyebrow="Representative" title="代表者プロフィール" />
-        <div className="mt-8 rounded-lg border border-border bg-surface p-8">
-          <p className="text-base font-bold text-ink">{siteConfig.representativeName}</p>
-          <p className="mt-4 text-sm leading-[1.9] text-ink-secondary">
-            2014年に慶応義塾大学経済学部卒業後、大手空調会社に入社し経営企画業務に従事。
-            2016年からKPMG FASにて、海外M&A業務に従事。
-            2021年からは大手総合コンサルティングファームにてIT・業務改善中心のコンサルティングに従事。
-            2026年からナクシード・コンサルティングを設立
-          </p>
-          <div className="mt-6">
-            <p className="text-xs font-semibold text-ink-muted">実績・保有資格</p>
-            <ul className="mt-3 space-y-2 text-sm text-ink-secondary">
-              <li>TOEIC 920点</li>
-              <li>グローバル業務対応可能</li>
-            </ul>
+        <div className="mt-8 grid gap-8 rounded-lg border border-border bg-surface p-8 sm:grid-cols-[200px_1fr] sm:items-start">
+          <div className="photo-frame relative aspect-[4/5] overflow-hidden">
+            <Image
+              src="/images/about/profile.jpg"
+              alt={`代表者 ${siteConfig.representativeName} の写真`}
+              fill
+              sizes="200px"
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <p className="text-base font-bold text-ink">{siteConfig.representativeName}</p>
+            <p className="mt-4 text-sm leading-[1.9] text-ink-secondary">
+              2014年に慶応義塾大学経済学部卒業後、大手空調会社に入社し経営企画業務に従事。
+              2016年からKPMG FASにて、海外M&A業務に従事。
+              2021年からは大手総合コンサルティングファームにてIT・業務改善中心のコンサルティングに従事。
+              2026年からナクシード・コンサルティングを設立
+            </p>
+            <div className="mt-6">
+              <p className="text-xs font-semibold text-ink-muted">実績・保有資格</p>
+              <ul className="mt-3 space-y-2 text-sm text-ink-secondary">
+                <li>TOEIC 920点</li>
+                <li>グローバル業務対応可能</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>

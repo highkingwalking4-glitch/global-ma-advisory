@@ -64,6 +64,10 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="海外M&Aアドバイザリーサービス"
         description="当社は、海外M&A案件の探索から、初期分析、交渉、デューデリジェンス、クロージング、PMIまでを支援します。"
+        image={{
+          src: "/images/hero/services.jpg",
+          alt: "夕暮れのコンテナターミナルに並ぶガントリークレーン",
+        }}
       />
 
       <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">

@@ -17,6 +17,7 @@ export const siteConfig = {
   languages: "日本語・英語",
   mission: "世界の成長企業と、日本の企業・経営者・投資家をつなぐ。",
   siteUrl: "https://globalma-naxeed.com", // デプロイ先確定後に差し替える
+  defaultOgImage: "/images/og/default.jpg",
 } as const;
 
 export const navigation = [

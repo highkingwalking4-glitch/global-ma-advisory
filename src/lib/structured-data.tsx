@@ -34,6 +34,7 @@ export function articleJsonLd({
   publishedAt,
   updatedAt,
   author,
+  image,
 }: {
   title: string;
   description: string;
@@ -41,6 +42,7 @@ export function articleJsonLd({
   publishedAt: string;
   updatedAt?: string;
   author?: string;
+  image?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -50,6 +52,7 @@ export function articleJsonLd({
     url: new URL(path, siteConfig.siteUrl).toString(),
     datePublished: publishedAt,
     dateModified: updatedAt ?? publishedAt,
+    ...(image ? { image: [new URL(image, siteConfig.siteUrl).toString()] } : {}),
     author: {
       "@type": "Organization",
       name: author ?? siteConfig.companyNameShort,

@@ -36,6 +36,10 @@ export default async function ContactPage(props: PageProps<"/contact">) {
         eyebrow="Contact"
         title="海外M&Aについて、お気軽にご相談ください。"
         description="掲載案件の詳細確認、海外企業の買収相談、希望条件に沿った案件探索について承ります。秘密保持契約の締結後、対象企業の概要資料や財務情報をご案内します。"
+        image={{
+          src: "/images/hero/contact.jpg",
+          alt: "見上げたガラスカーテンウォールのオフィスビル",
+        }}
       />
 
       <div className="mx-auto grid max-w-6xl gap-14 px-6 py-16 sm:py-20 lg:grid-cols-[1fr_1.6fr]">

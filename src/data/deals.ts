@@ -19,6 +19,15 @@ export type Deal = {
   publishedAt: string;
   /** 実在案件と区別するための管理フラグ。実在案件を追加する場合はfalseにする。 */
   isSample: true;
+  /** ISO 3166-1 alpha-2 国コード（小文字）。国旗アイコンの表示に使用。 */
+  countryCode: string;
+  /** 国旗画像のパス（public/images/flags/ 配下のSVG） */
+  flagImage: string;
+  /** 案件詳細ページのメインビジュアル画像パス */
+  heroImage: string;
+  heroImageAlt: string;
+  /** 画像のトリミング位置調整用（CSS object-position）。縦位置写真など既定のcenterで不自然な場合に指定 */
+  heroImagePosition?: string;
 };
 
 export const REGIONS = ["東南アジア", "南アジア"] as const;
@@ -59,6 +68,10 @@ export const deals: Deal[] = [
     featured: true,
     publishedAt: "2026-06-01",
     isSample: true,
+    countryCode: "id",
+    flagImage: "/images/flags/id.svg",
+    heroImage: "/images/deals/energy-services-indonesia.jpg",
+    heroImageAlt: "太陽光発電施設で技術者とコンサルタントが設備を確認している様子",
   },
   {
     id: "edible-oil-india",
@@ -94,6 +107,10 @@ export const deals: Deal[] = [
     featured: true,
     publishedAt: "2026-05-20",
     isSample: true,
+    countryCode: "in",
+    flagImage: "/images/flags/in.svg",
+    heroImage: "/images/deals/edible-oil-india.jpg",
+    heroImageAlt: "衛生管理された食品パッケージング工場のライン作業の様子",
   },
   {
     id: "saas-singapore",
@@ -126,6 +143,11 @@ export const deals: Deal[] = [
     featured: true,
     publishedAt: "2026-05-10",
     isSample: true,
+    countryCode: "sg",
+    flagImage: "/images/flags/sg.svg",
+    heroImage: "/images/deals/saas-singapore.jpg",
+    heroImageAlt: "ノートパソコンでソフトウェア開発を行うエンジニアの手元",
+    heroImagePosition: "center 30%",
   },
   {
     id: "precision-parts-vietnam",
@@ -159,6 +181,11 @@ export const deals: Deal[] = [
     featured: true,
     publishedAt: "2026-04-28",
     isSample: true,
+    countryCode: "vn",
+    flagImage: "/images/flags/vn.svg",
+    heroImage: "/images/deals/precision-parts-vietnam.jpg",
+    heroImageAlt: "精密加工機（CNC）で小型部品を加工している様子",
+    heroImagePosition: "center 35%",
   },
   {
     id: "healthcare-distribution-malaysia",
@@ -192,6 +219,10 @@ export const deals: Deal[] = [
     featured: true,
     publishedAt: "2026-04-15",
     isSample: true,
+    countryCode: "my",
+    flagImage: "/images/flags/my.svg",
+    heroImage: "/images/deals/healthcare-distribution-malaysia.jpg",
+    heroImageAlt: "新しく整備された病院病棟の内部",
   },
 ];
 

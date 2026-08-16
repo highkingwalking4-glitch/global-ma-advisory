@@ -32,6 +32,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ja_JP",
     siteName: siteConfig.companyNameShort,
+    images: [
+      {
+        url: new URL(siteConfig.defaultOgImage, siteConfig.siteUrl).toString(),
+        width: 1200,
+        height: 630,
+        alt: siteConfig.companyNameShort,
+      },
+    ],
   },
 };
 
